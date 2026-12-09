@@ -209,15 +209,19 @@ html body .qx-root .panel-compact{padding:12px!important}
 html body .qx-root.qx-embedded{
   /* QuantX token := StoX token (dark defaults are overridden per-mode below
      only where the mapping differs; custom properties inherit, so the
-     var() chain resolves against the live html theme automatically). */
+     var() chain resolves against the live html theme automatically).
+     NOTE: never map a token onto itself (--text:var(--text)) — the computed
+     value becomes the guaranteed-invalid value and every consumer falls
+     back (the tooltip date rendered black). Use the nearest distinct StoX
+     token instead: --text -> --text2, --accent -> --accent2. */
   --bg:var(--bg2);
   --bg-2:var(--bg3);
   --panel:var(--card);
   --panel-2:var(--bg4);
-  --text:var(--text);
+  --text:var(--text2);
   --muted:var(--text5);
   --border:var(--border2);
-  --accent:var(--accent);
+  --accent:var(--accent2);
   --accent-2:var(--accent2);
   --good:var(--profit);
   --warn:var(--warn);
@@ -253,12 +257,12 @@ html body .qx-root.qx-embedded{
   --error-box-bg:var(--lossbg);
   --error-box-fg:var(--loss);
   --error-box-border:var(--lossborder);
-  --badge-fg:var(--text);
+  --badge-fg:var(--text2);
   --footer-fg:var(--text5);
   --accent-soft:var(--accentbg3);
   --accent-soft2:var(--accentbg2);
   font-family:var(--font-body);
-  color:var(--text);
+  color:var(--text2);
   background:transparent;
 }
 /* Colour scheme must track StoX's mode, not QuantX's stored theme. */
