@@ -297,6 +297,7 @@ html body .stx-sidebar{border-right:1px solid var(--border)!important}
 .stx-nav-item:hover{background:rgba(255,255,255,.04);color:var(--text2)}
 .stx-nav-item.active{background:rgba(255,255,255,.06);color:#fff;font-weight:600}
 html[data-mode="light"] .stx-nav-item.active{background:rgba(0,0,0,.06);color:var(--text)}
+html[data-mode="light"] .stx-cap-M{color:#ea580c;background:rgba(249,115,22,.10);border-color:rgba(234,88,12,.28)}
 .stx-nav-item svg{flex-shrink:0}
 .stx-subtab{
   padding:9px 14px;font-size:12px;font-weight:600;background:transparent;border:none;
@@ -333,7 +334,7 @@ html[data-mode="light"] .stx-nav-item.active{background:rgba(0,0,0,.06);color:va
 .stx-screener-scroll tbody tr:hover td{background:var(--mr-hover)}
 .stx-cap-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:600;line-height:1.5}
 .stx-cap-L{color:var(--info);background:var(--infobg);border:1px solid var(--infoborder)}
-.stx-cap-M{color:var(--text3);background:var(--bg5);border:1px solid var(--border)}
+.stx-cap-M{color:#fb923c;background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.30)}
 .stx-setup-pill{display:inline-flex;align-items:center;justify-content:center;padding:2px 8px;border-radius:6px;font-size:9px;font-weight:700;letter-spacing:.04em;line-height:1.5;white-space:nowrap}
 html body .stx-btn.stx-ctl{
   height:32px!important;padding:0 12px!important;border-radius:6px!important;font-size:11px!important;font-weight:600!important;
