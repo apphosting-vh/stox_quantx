@@ -191,6 +191,91 @@ html body .stx-field-label{
 }
 
 html body .qx-root .panel-compact{padding:12px!important}
+
+/* ── QuantX embedded theme bridge ────────────────────────────────────────
+   QuantX ships its own 7-theme token system (src/qx/styles.css, scoped to
+   .qx-root[data-theme=…]) with an Inter typeface. When QuantX is embedded
+   in StoX, remap every QuantX token onto the live StoX tokens instead, so
+   Scanner / Charts / Watchlist / Paper Trade follow the app theme
+   (html[data-mode]/[data-theme] in index.html) and fonts exactly like the
+   native StoX screens. Standalone QuantX keeps its own themes untouched.
+   Specificity: .qx-root.qx-embedded (0-2-0) sets the token VALUES; the
+   per-token colour-scheme rules below (0-3-0 class + attribute, but no
+   !important) would lose to the theme blocks' `color-scheme` only if those
+   blocks outrank them — they don't: :root[data-theme] builds to
+   .qx-root[data-theme=…] (0-2-0), so the 0-3-0 embedded rules win. The
+   token declarations themselves carry no !important in qx.css, so source
+   order (ui.css loads after qx.css) plus equal-or-higher specificity wins. */
+html body .qx-root.qx-embedded{
+  /* QuantX token := StoX token (dark defaults are overridden per-mode below
+     only where the mapping differs; custom properties inherit, so the
+     var() chain resolves against the live html theme automatically). */
+  --bg:var(--bg2);
+  --bg-2:var(--bg3);
+  --panel:var(--card);
+  --panel-2:var(--bg4);
+  --text:var(--text);
+  --muted:var(--text5);
+  --border:var(--border2);
+  --accent:var(--accent);
+  --accent-2:var(--accent2);
+  --good:var(--profit);
+  --warn:var(--warn);
+  --bad:var(--loss);
+  --shadow:var(--shadow-md);
+  --body-grad:none;
+  --topbar-bg:var(--sidebar-bg);
+  --panel-grad:linear-gradient(180deg,var(--card),var(--card2));
+  --input-bg:var(--inp-bg);
+  --btn-bg:var(--bg5);
+  --th-bg:var(--bg5);
+  --kv-bg:var(--bg4);
+  --chart-bg:var(--bg3);
+  --list-bg:var(--bg4);
+  --toast-bg:var(--modal-bg);
+  --toast-accent:var(--accent);
+  --hover-row:var(--mr-hover);
+  --pill-neutral-fg:var(--text3);
+  --pill-neutral-bg:var(--accentbg2);
+  --pill-neutral-border:var(--border2);
+  --pill-bull-fg:var(--profit);
+  --pill-bull-bg:var(--profitbg);
+  --pill-bull-border:var(--profitborder);
+  --pill-bear-fg:var(--loss);
+  --pill-bear-bg:var(--lossbg);
+  --pill-bear-border:var(--lossborder);
+  --gate-fg:var(--warn);
+  --gate-bg:var(--warnbg);
+  --gate-border:var(--warnborder);
+  --warn-box-bg:var(--warnbg);
+  --warn-box-fg:var(--warn);
+  --warn-box-border:var(--warnborder);
+  --error-box-bg:var(--lossbg);
+  --error-box-fg:var(--loss);
+  --error-box-border:var(--lossborder);
+  --badge-fg:var(--text);
+  --footer-fg:var(--text5);
+  --accent-soft:var(--accentbg3);
+  --accent-soft2:var(--accentbg2);
+  font-family:var(--font-body);
+  color:var(--text);
+  background:transparent;
+}
+/* Colour scheme must track StoX's mode, not QuantX's stored theme. */
+html body .qx-root.qx-embedded[data-theme="cloud-ivory"],
+html body .qx-root.qx-embedded[data-theme="mint-bloom"],
+html body .qx-root.qx-embedded[data-theme="sunrise-peach"]{color-scheme:dark}
+html[data-mode="light"] body .qx-root.qx-embedded{color-scheme:light}
+html[data-mode="light"] body .qx-root.qx-embedded[data-theme="cloud-ivory"],
+html[data-mode="light"] body .qx-root.qx-embedded[data-theme="mint-bloom"],
+html[data-mode="light"] body .qx-root.qx-embedded[data-theme="sunrise-peach"]{color-scheme:light}
+/* Typeface: StoX body/headings instead of QuantX's Inter. */
+html body .qx-root.qx-embedded .topbar-title,
+html body .qx-root.qx-embedded .panel-h > div:first-child > div:first-child,
+html body .qx-root.qx-embedded .brand-name{font-family:var(--font-heading)}
+/* Embedded shell: QuantX's own topbar/sidebar are hidden; the tools bar
+   takes StoX card tokens (it is a plain .panel, which already maps). The
+   charts page panel header keeps the heading face via the rule above. */
 html body .stx-toast-persistent{
   border-color:var(--accent)!important;
   box-shadow:var(--shadow-md)!important;
