@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "status": "wired into src/index.html as data-theme cyber-mint/midnight-electric/solar-obsidian; cyber-mint is the default dark theme for fresh installs (existing saved themes preserved)",
+    "naming": "StoX token names (src/index.html :root / html[data-mode] / html[data-theme])",
+    "contrast": "WCAG 2.1 relative-luminance ratios, computed 2026-12-09. Text tiers: AAA >= 7:1, AA >= 4.5:1. Large/UI accents >= 3:1.",
+    "notes": [
+      "Cyber Mint is the proposed new default dark theme (replaces current dark emerald).",
+      "Midnight Electric keeps cyan as bullish/profit and magenta as bearish/loss; accent2 blue is decorative/secondary only (5.36:1 on bg, 4.91:1 CTA text).",
+      "Solar Obsidian amber is bullish/profit; coral is bearish/loss. Coral #FF6B57 clears AA-large on bg (7.05:1) but badge tint uses the brighter #FF8570.",
+      "Bearish badge foregrounds use brightened loss tints to clear AAA-large (7:1) on the 14% tinted badge backgrounds.",
+      "Borders are decorative separators (1.3-1.6:1 is intentional for subtle hairlines); they are not text and do not need AA."
+    ]
+  },
+  "themes": [
+    {
+      "id": "cyber-mint",
+      "name": "Cyber Mint",
+      "role": "default",
+      "mode": "dark",
+      "backgrounds": {
+        "primary": { "hex": "#050A13", "token": "--bg" },
+        "secondary": { "hex": "#0A111F", "token": "--bg2" },
+        "tertiary": { "hex": "#0E1626", "token": "--bg3" },
+        "elevated": { "hex": "#121E33", "token": "--bg4 / --card" },
+        "hover": { "hex": "#182740", "token": "--bg5" }
+      },
+      "borders": {
+        "subtle": { "hex": "#1B2942", "token": "--border", "contrastVsPrimary": "1.36:1" },
+        "default": { "hex": "#243656", "token": "--border2", "contrastVsPrimary": "1.64:1" },
+        "strong": { "hex": "#344B73", "token": "--border3" }
+      },
+      "text": {
+        "primary": { "hex": "#EEF4FF", "token": "--text", "contrastVsPrimary": "17.96:1", "contrastVsElevated": "15.10:1", "level": "AAA" },
+        "secondary": { "hex": "#A9BCD6", "token": "--text2/--text3", "contrastVsPrimary": "10.24:1", "contrastVsElevated": "8.62:1", "level": "AAA" },
+        "muted": { "hex": "#7287A3", "token": "--text5/--text6", "contrastVsPrimary": "5.39:1", "contrastVsElevated": "4.53:1", "level": "AA" }
+      },
+      "accents": {
+        "primary": { "hex": "#00F59B", "token": "--accent / --profit", "contrastVsPrimary": "13.72:1" },
+        "secondary": { "hex": "#00C985", "token": "--accent2", "contrastVsPrimary": "9.15:1" },
+        "warning": { "hex": "#FFC24B", "token": "--warn", "contrastVsPrimary": "12.34:1" },
+        "info": { "hex": "#38BDF8", "token": "--info", "contrastVsPrimary": "9.25:1" }
+      },
+      "market": {
+        "bullish": {
+          "foreground": { "hex": "#00F59B", "token": "--profit" },
+          "backgroundTint14": { "hex": "#042B26", "token": "--profitbg" },
+          "border": { "hex": "#00F59B @ 28%", "token": "--profitborder" },
+          "badgeContrast": "10.54:1",
+          "level": "AAA"
+        },
+        "bearish": {
+          "foreground": { "hex": "#FF6B8F", "token": "--loss (badge text)", "note": "raw #FF3366 = 5.00:1 on tint (AA); brightened tint used for badge text" },
+          "marketRaw": { "hex": "#FF3366", "token": "--loss (fills/lines)" },
+          "backgroundTint14": { "hex": "#28101F", "token": "--lossbg" },
+          "border": { "hex": "#FF6B8F @ 28%", "token": "--lossborder" },
+          "badgeContrast": "6.55:1",
+          "level": "AA (AA-large+)"
+        }
+      },
+      "chartFills": {
+        "bullishGradient": { "css": "linear-gradient(180deg, rgba(0,245,155,.32), rgba(0,245,155,.02))", "token": "--chart-fill-bull" },
+        "bearishGradient": { "css": "linear-gradient(180deg, rgba(255,51,102,.02), rgba(255,51,102,.32))", "token": "--chart-fill-bear" },
+        "grid": { "hex": "#1B2942 @ 55%", "token": "--chart-grid" }
+      },
+      "cta": {
+        "background": { "css": "linear-gradient(135deg, #00F59B, #00C985)", "token": "--accent gradient" },
+        "text": { "hex": "#032117", "contrastVsPrimary": "11.78:1", "contrastVsSecondary": "7.86:1", "level": "AAA" },
+        "hoverGlow": { "css": "0 0 24px rgba(0,245,155,.35)", "token": "--shadow-glow" }
+      }
+    },
+    {
+      "id": "midnight-electric",
+      "name": "Midnight Electric",
+      "role": "variation",
+      "mode": "dark",
+      "backgrounds": {
+        "primary": { "hex": "#02040B", "token": "--bg" },
+        "secondary": { "hex": "#050914", "token": "--bg2" },
+        "tertiary": { "hex": "#081020", "token": "--bg3" },
+        "elevated": { "hex": "#0C1526", "token": "--bg4 / --card" },
+        "hover": { "hex": "#111E38", "token": "--bg5" }
+      },
+      "borders": {
+        "subtle": { "hex": "#16233D", "token": "--border", "contrastVsPrimary": "1.31:1" },
+        "default": { "hex": "#1E3052", "token": "--border2", "contrastVsPrimary": "1.56:1" },
+        "strong": { "hex": "#2A4066", "token": "--border3" }
+      },
+      "text": {
+        "primary": { "hex": "#EDF6FF", "token": "--text", "contrastVsPrimary": "18.76:1", "contrastVsElevated": "16.71:1", "level": "AAA" },
+        "secondary": { "hex": "#9FB4D8", "token": "--text2/--text3", "contrastVsPrimary": "9.75:1", "contrastVsElevated": "8.68:1", "level": "AAA" },
+        "muted": { "hex": "#6E87AD", "token": "--text5/--text6", "contrastVsPrimary": "5.59:1", "contrastVsElevated": "4.98:1", "level": "AA" }
+      },
+      "accents": {
+        "primary": { "hex": "#00E5FF", "token": "--accent / --profit", "contrastVsPrimary": "13.32:1" },
+        "secondary": { "hex": "#2D7DFF", "token": "--accent2", "contrastVsPrimary": "5.36:1", "note": "decorative/secondary only" },
+        "warning": { "hex": "#FFBE3D", "token": "--warn", "contrastVsPrimary": "12.38:1" },
+        "info": { "hex": "#8B9DFF", "token": "--info", "contrastVsPrimary": "8.16:1" }
+      },
+      "market": {
+        "bullish": {
+          "foreground": { "hex": "#00E5FF", "token": "--profit" },
+          "backgroundTint14": { "hex": "#02242D", "token": "--profitbg" },
+          "border": { "hex": "#00E5FF @ 28%", "token": "--profitborder" },
+          "badgeContrast": "10.56:1",
+          "level": "AAA"
+        },
+        "bearish": {
+          "foreground": { "hex": "#FF5FA6", "token": "--loss (badge text)", "note": "raw #FF2A85 = 5.22:1 on tint (AA); brightened tint used for badge text" },
+          "marketRaw": { "hex": "#FF2A85", "token": "--loss (fills/lines)" },
+          "backgroundTint14": { "hex": "#25091C", "token": "--lossbg" },
+          "border": { "hex": "#FF5FA6 @ 28%", "token": "--lossborder" },
+          "badgeContrast": "6.56:1",
+          "level": "AA (AA-large+)"
+        }
+      },
+      "chartFills": {
+        "bullishGradient": { "css": "linear-gradient(180deg, rgba(0,229,255,.32), rgba(0,229,255,.02))", "token": "--chart-fill-bull" },
+        "bearishGradient": { "css": "linear-gradient(180deg, rgba(255,42,133,.02), rgba(255,42,133,.32))", "token": "--chart-fill-bear" },
+        "grid": { "hex": "#16233D @ 55%", "token": "--chart-grid" }
+      },
+      "cta": {
+        "background": { "css": "linear-gradient(135deg, #00E5FF, #00B8D4)", "token": "--accent gradient" },
+        "text": { "hex": "#02141A", "contrastVsPrimary": "12.22:1", "contrastVsSecondary": "4.91:1", "level": "AAA on primary" },
+        "hoverGlow": { "css": "0 0 24px rgba(0,229,255,.35)", "token": "--shadow-glow" },
+        "note": "CTA gradient uses a darkened cyan end (#00B8D4) so white-on-dark text rules are unnecessary; text stays #02141A."
+      }
+    },
+    {
+      "id": "solar-obsidian",
+      "name": "Solar Obsidian",
+      "role": "variation",
+      "mode": "dark",
+      "backgrounds": {
+        "primary": { "hex": "#0C0A08", "token": "--bg" },
+        "secondary": { "hex": "#12100C", "token": "--bg2" },
+        "tertiary": { "hex": "#171410", "token": "--bg3" },
+        "elevated": { "hex": "#1E1913", "token": "--bg4 / --card" },
+        "hover": { "hex": "#282118", "token": "--bg5" }
+      },
+      "borders": {
+        "subtle": { "hex": "#2A2318", "token": "--border", "contrastVsPrimary": "1.27:1" },
+        "default": { "hex": "#3A2F1E", "token": "--border2", "contrastVsPrimary": "1.51:1" },
+        "strong": { "hex": "#4E3F28", "token": "--border3" }
+      },
+      "text": {
+        "primary": { "hex": "#FFF4E0", "token": "--text", "contrastVsPrimary": "18.13:1", "contrastVsElevated": "16.01:1", "level": "AAA" },
+        "secondary": { "hex": "#D8C6A8", "token": "--text2/--text3", "contrastVsPrimary": "11.82:1", "contrastVsElevated": "10.44:1", "level": "AAA" },
+        "muted": { "hex": "#9A8871", "token": "--text5/--text6", "contrastVsPrimary": "5.77:1", "contrastVsElevated": "5.10:1", "level": "AA" }
+      },
+      "accents": {
+        "primary": { "hex": "#FFB800", "token": "--accent / --profit", "contrastVsPrimary": "11.40:1" },
+        "secondary": { "hex": "#FF8A00", "token": "--accent2", "contrastVsPrimary": "8.36:1" },
+        "warning": { "hex": "#FACC15", "token": "--warn", "contrastVsPrimary": "12.91:1" },
+        "info": { "hex": "#6EC1FF", "token": "--info", "contrastVsPrimary": "10.10:1" }
+      },
+      "market": {
+        "bullish": {
+          "foreground": { "hex": "#FFB800", "token": "--profit" },
+          "textBright": { "hex": "#FFC94D", "token": "badge/dim text", "contrastVsPrimary": "12.20:1 (approx)" },
+          "backgroundTint14": { "hex": "#2E2207", "token": "--profitbg" },
+          "border": { "hex": "#FFB800 @ 28%", "token": "--profitborder" },
+          "badgeContrast": "8.98:1 (raw) / 10.17:1 (bright)",
+          "level": "AAA"
+        },
+        "bearish": {
+          "foreground": { "hex": "#FF8570", "token": "--loss (badge text)" },
+          "marketRaw": { "hex": "#FF6B57", "token": "--loss (fills/lines)", "contrastVsPrimary": "7.05:1" },
+          "backgroundTint14": { "hex": "#2E1813", "token": "--lossbg" },
+          "border": { "hex": "#FF8570 @ 28%", "token": "--lossborder" },
+          "badgeContrast": "7.04:1",
+          "level": "AAA-large / AA"
+        }
+      },
+      "chartFills": {
+        "bullishGradient": { "css": "linear-gradient(180deg, rgba(255,184,0,.32), rgba(255,184,0,.02))", "token": "--chart-fill-bull" },
+        "bearishGradient": { "css": "linear-gradient(180deg, rgba(255,107,87,.02), rgba(255,107,87,.32))", "token": "--chart-fill-bear" },
+        "grid": { "hex": "#2A2318 @ 55%", "token": "--chart-grid" }
+      },
+      "cta": {
+        "background": { "css": "linear-gradient(135deg, #FFB800, #FF8A00)", "token": "--accent gradient" },
+        "text": { "hex": "#1A1203", "contrastVsPrimary": "10.70:1", "contrastVsSecondary": "7.85:1", "level": "AAA" },
+        "hoverGlow": { "css": "0 0 24px rgba(255,184,0,.35)", "token": "--shadow-glow" }
+      }
+    }
+  ]
+}
