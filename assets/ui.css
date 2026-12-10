@@ -334,6 +334,7 @@ html[data-mode="light"] .stx-cap-M{color:#ea580c;background:rgba(249,115,22,.10)
   border-bottom:1px solid var(--border);
 }
 .stx-screener-scroll tbody td{border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+.stx-screener-scroll th,.stx-screener-scroll td{overflow:hidden;text-overflow:ellipsis}
 .stx-screener-scroll tbody tr{transition:background .12s var(--ease-out)}
 .stx-screener-scroll tbody tr:hover td{background:var(--mr-hover)}
 .stx-cap-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:600;line-height:1.5}
