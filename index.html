@@ -16,7 +16,8 @@
     obsidian:1,midnight:1,charcoal:1,slate:1,abyss:1,
     "cyber-mint":1,"midnight-electric":1,"solar-obsidian":1,
     "nebula-violet":1,"venom-lime":1,"neon-orchid":1,"aurora-ocean":1,
-    "molten-amber":1,"magenta-surge":1,"crimson-rush":1,"lagoon-teal":1};
+    "molten-amber":1,"magenta-surge":1,"crimson-rush":1,"lagoon-teal":1,
+    "honeybee-gold":1};
   try{
     var t=localStorage.getItem("stox_theme_id");
     if(t&&THEMES.hasOwnProperty(t)){
@@ -46,13 +47,14 @@
 
 <link rel="manifest" href="manifest.json"/>
 
-<meta name="theme-color" content="#0B0903" media="(prefers-color-scheme: dark)"/>
+<meta name="theme-color" content="#050A13" media="(prefers-color-scheme: dark)"/>
 <meta name="theme-color" content="#f0f4fa" media="(prefers-color-scheme: light)"/>
 
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="StoX"/>
 <link rel="apple-touch-icon" href="icons/icon-192.png"/>
+<link rel="icon" type="image/svg+xml" sizes="any" href="icons/stox-favicon.svg"/>
 <link rel="icon" type="image/svg+xml" sizes="any" href="icons/stox-icon.svg"/>
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png"/>
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png"/>
@@ -341,15 +343,17 @@ html[data-theme="magenta-surge"]{ --bg:#060507;--bg2:#0B0A0D;--bg3:#111116;--bg4
 html[data-theme="crimson-rush"]{ --bg:#070506;--bg2:#0D0A0B;--bg3:#131114;--bg4:#1B1719;--bg5:#242024; --border:rgba(255,46,77,.10);--border2:rgba(255,46,77,.16);--border3:rgba(255,46,77,.24); --text:#FFF1F2;--text2:#F3D2D4;--text3:#DBB2B6; --text4:#FBE3E4;--text5:#B58B90;--text6:#A5838A; --accent:#FF2E4D;--accent2:#FF6B35; --accentbg:rgba(255,46,77,.10);--accentbg2:rgba(255,46,77,.06); --accentbg3:rgba(255,46,77,.08);--accentbg4:rgba(255,46,77,.04); --accentbg5:rgba(255,46,77,.16); --profit:#2EE6A8;--profitbg:rgba(46,230,168,.12);--profitborder:rgba(46,230,168,.28); --loss:#FF8A5C;--lossbg:rgba(255,138,92,.13);--lossborder:rgba(255,158,115,.30); --warn:#FFD60A;--warnbg:rgba(255,214,10,.10);--warnborder:rgba(255,214,10,.28); --info:#56C8FF;--infobg:rgba(86,200,255,.10);--infoborder:rgba(86,200,255,.28); --card:#131114;--card2:#0D0A0B; --inp-bg:#1B1719;--inp-opt:#1B1719; --sidebar-bg:rgba(7,5,6,.94);--sidebar:rgba(7,5,6,.94); --sidebar-text:#AC9397;--sidebar-text2:#C4A8AB;--sidebar-text3:#997B80;--sidebar-text4:#7D6266;--sidebar-text5:#634E52;--sidebar-text6:#4B3B3F; --sidebar-active-bg:rgba(255,255,255,.06); --scrollbar:rgba(255,46,77,.16);--scrollbar2:rgba(255,46,77,.26);--scrolltrack:transparent; --mr-hover:rgba(255,46,77,.05);--modal-bg:#131114;--overlay:rgba(0,0,0,.74); --shadow-glow:0 0 24px rgba(255,46,77,.20); --chart-fill-bull:linear-gradient(180deg, rgba(255,46,77,.30), rgba(255,46,77,.02)); --chart-fill-bear:linear-gradient(180deg, rgba(255,138,92,.02), rgba(255,138,92,.30)); --chart-grid:rgba(255,255,255,.04); --cta-bg:linear-gradient(135deg,#FF2E4D,#FF6B35); --cta-fg:#2A0509; }
 html[data-theme="lagoon-teal"]{ --bg:#040808;--bg2:#070D0E;--bg3:#0B1214;--bg4:#101A1C;--bg5:#162327; --border:rgba(0,229,199,.10);--border2:rgba(0,229,199,.16);--border3:rgba(0,229,199,.24); --text:#EBFFFB;--text2:#C8F0E9;--text3:#A5DAD2; --text4:#DDF8F1;--text5:#84ACA6;--text6:#678985; --accent:#00E5C7;--accent2:#00B8FF; --accentbg:rgba(0,229,199,.10);--accentbg2:rgba(0,229,199,.06); --accentbg3:rgba(0,229,199,.08);--accentbg4:rgba(0,229,199,.04); --accentbg5:rgba(0,229,199,.16); --profit:#8AFF5C;--profitbg:rgba(138,255,92,.12);--profitborder:rgba(138,255,92,.28); --loss:#FF5470;--lossbg:rgba(255,84,112,.13);--lossborder:rgba(255,107,133,.30); --warn:#FFC24B;--warnbg:rgba(255,194,75,.10);--warnborder:rgba(255,194,75,.28); --info:#A78BFA;--infobg:rgba(167,139,250,.10);--infoborder:rgba(167,139,250,.28); --card:#0B1214;--card2:#070D0E; --inp-bg:#101A1C;--inp-opt:#101A1C; --sidebar-bg:rgba(4,8,8,.94);--sidebar:rgba(4,8,8,.94); --sidebar-text:#8FA8A4;--sidebar-text2:#A9C2BE;--sidebar-text3:#7E9995;--sidebar-text4:#637A76;--sidebar-text5:#4E605C;--sidebar-text6:#3B4A48; --sidebar-active-bg:rgba(255,255,255,.06); --scrollbar:rgba(0,229,199,.16);--scrollbar2:rgba(0,229,199,.26);--scrolltrack:transparent; --mr-hover:rgba(0,229,199,.05);--modal-bg:#0B1214;--overlay:rgba(0,0,0,.74); --shadow-glow:0 0 24px rgba(0,229,199,.20); --chart-fill-bull:linear-gradient(180deg, rgba(0,229,199,.30), rgba(0,229,199,.02)); --chart-fill-bear:linear-gradient(180deg, rgba(255,84,112,.02), rgba(255,84,112,.30)); --chart-grid:rgba(255,255,255,.04); --cta-bg:linear-gradient(135deg,#00E5C7,#00B8FF); --cta-fg:#02241E; }
 
+html[data-theme="honeybee-gold"]{ --bg:#050A13;--bg2:#081120;--bg3:#0B1626;--bg4:#101E33;--bg5:#16283F; --border:rgba(255,197,46,.10);--border2:rgba(255,197,46,.16);--border3:rgba(255,197,46,.24); --text:#FFF6E0;--text2:#EBD9B4;--text3:#D3BE93; --text4:#F6ECD2;--text5:#BCA77E;--text6:#A68F68; --accent:#FFC52E;--accent2:#D98200; --accentbg:rgba(255,197,46,.10);--accentbg2:rgba(255,197,46,.06); --accentbg3:rgba(255,197,46,.08);--accentbg4:rgba(255,197,46,.04); --accentbg5:rgba(255,197,46,.16); --profit:#FFC52E;--profitbg:rgba(255,197,46,.12);--profitborder:rgba(255,197,46,.28); --loss:#FF4D6D;--lossbg:rgba(255,77,109,.13);--lossborder:rgba(255,107,133,.30); --warn:#FF8A3D;--warnbg:rgba(255,138,61,.10);--warnborder:rgba(255,138,61,.28); --info:#56C8FF;--infobg:rgba(86,200,255,.10);--infoborder:rgba(86,200,255,.28); --card:#0B1626;--card2:#081120; --inp-bg:#101E33;--inp-opt:#101E33; --sidebar-bg:rgba(5,10,19,.92);--sidebar:rgba(5,10,19,.92); --sidebar-text:#B3A487;--sidebar-text2:#C9B995;--sidebar-text3:#9C8B6B;--sidebar-text4:#7D6E55;--sidebar-text5:#625741;--sidebar-text6:#4A4033; --sidebar-active-bg:rgba(255,255,255,.06); --scrollbar:rgba(255,197,46,.16);--scrollbar2:rgba(255,197,46,.26);--scrolltrack:transparent; --mr-hover:rgba(255,197,46,.05);--modal-bg:#0B1626;--overlay:rgba(0,0,0,.72); --shadow-glow:0 0 24px rgba(255,197,46,.20); --chart-fill-bull:linear-gradient(180deg, rgba(255,197,46,.30), rgba(255,197,46,.02)); --chart-fill-bear:linear-gradient(180deg, rgba(255,77,109,.02), rgba(255,77,109,.30)); --chart-grid:rgba(255,197,46,.06); --cta-bg:linear-gradient(135deg,#FFC52E,#D98200); --cta-fg:#1A1203; }
+
 #stox-splash {
-  --sp-text:#fff6e8;
-  --sp-muted:#a68f6e;
-  --sp-grid:rgba(255,200,90,.05);
-  --sp-surface:#0b0903;
-  --sp-glow-a:rgba(255,176,32,.20);
-  --sp-glow-b:rgba(255,120,40,.12);
-  --sp-glow-c:rgba(255,210,63,.10);
-  --sp-track:rgba(255,200,90,.14);
+  --sp-text:#f7f8fa;
+  --sp-muted:#8ca3c0;
+  --sp-grid:rgba(148,180,215,.05);
+  --sp-surface:#050a13;
+  --sp-glow-a:rgba(255,197,46,.16);
+  --sp-glow-b:rgba(56,189,248,.12);
+  --sp-glow-c:rgba(167,139,250,.10);
+  --sp-track:rgba(148,180,215,.14);
 }
 html[data-mode="light"] #stox-splash {
   --sp-text:#0b1b2b;
@@ -735,18 +739,16 @@ html[data-mode="light"] #stox-splash::after{background:linear-gradient(180deg,tr
 .sp-center{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px}
 
 .sp-mark-wrap{
-  position:relative;width:96px;height:96px;margin-bottom:30px;
+  position:relative;width:min(460px,84vw);height:auto;margin-bottom:30px;
   animation:sp-enter .65s cubic-bezier(.2,.8,.2,1) both;
 }
-.sp-mark{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 34px rgba(0,0,0,.34))}
+.sp-mark{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 18px 34px rgba(0,0,0,.34)}
 .sp-mark-bg{fill:url(#sp-mark-bg)}
 .sp-mark-frame{fill:none;stroke:#fff;stroke-opacity:.09;stroke-width:2}
-.sp-bee{transform-box:fill-box;transform-origin:center;animation:sp-pop .55s cubic-bezier(.2,1.4,.4,1) both}
-.sp-bee-wings{animation-delay:.45s}
-.sp-bee-body{animation-delay:.65s}
+/* splash lockup is icons/logo1.png (official artwork, 2026-12-14) */
 .sp-halo{
   position:absolute;inset:-11px;border-radius:30px;
-  border:1px solid rgba(255,176,32,.35);
+  border:1px solid rgba(223,165,26,.4);
   animation:sp-halo 2.4s .5s ease-out infinite;
 }
 
@@ -755,7 +757,7 @@ html[data-mode="light"] #stox-splash::after{background:linear-gradient(180deg,tr
   animation:sp-enter .6s .18s cubic-bezier(.2,.8,.2,1) both;
 }
 .sp-wordmark span{
-  background:linear-gradient(120deg,#ffd23f 0%,#ff9e00 55%,#f97316 100%);
+  background:linear-gradient(120deg,#fff0a6 0%,#ffc52e 45%,#d98200 100%);
   -webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;color:transparent;
 }
@@ -772,8 +774,8 @@ html[data-mode="light"] #stox-splash::after{background:linear-gradient(180deg,tr
 }
 .sp-progress i{
   display:block;height:100%;width:0;border-radius:3px;
-  background:linear-gradient(90deg,#ffd23f,#ff9e00 58%,#f97316);
-  box-shadow:0 0 14px rgba(255,176,32,.5);
+  background:linear-gradient(90deg,#fff0a6,#ffc52e 45%,#d98200);
+  box-shadow:0 0 14px rgba(255,197,46,.5);
   animation:sp-progress 2.05s .45s cubic-bezier(.35,0,.2,1) forwards;
 }
 .sp-status{
@@ -783,19 +785,18 @@ html[data-mode="light"] #stox-splash::after{background:linear-gradient(180deg,tr
   animation:sp-enter .6s .5s cubic-bezier(.2,.8,.2,1) both;
 }
 .sp-status-dot{
-  width:6px;height:6px;border-radius:50%;background:#ffb020;
-  box-shadow:0 0 10px rgba(255,176,32,.75);animation:sp-blink 1.4s ease-in-out infinite;
+  width:6px;height:6px;border-radius:50%;background:#ffc52e;
+  box-shadow:0 0 10px rgba(255,197,46,.75);animation:sp-blink 1.4s ease-in-out infinite;
 }
 
 @media (max-width:480px){
-  .sp-mark-wrap{width:80px;height:80px;margin-bottom:24px}
+  .sp-mark-wrap{width:min(340px,84vw);height:auto;margin-bottom:24px}
   .sp-wordmark{font-size:38px}
   .sp-tagline{font-size:9px;letter-spacing:2.6px}
   .sp-progress{width:180px}
 }
 @media (prefers-reduced-motion:reduce){
   #stox-splash::before,.sp-mark-wrap,.sp-halo,.sp-status-dot{animation:none!important}
-  .sp-bee{animation:none!important}
   .sp-wordmark,.sp-tagline,.sp-progress,.sp-status{animation:none!important;opacity:1!important;transform:none!important}
   .sp-progress i{width:100%!important;animation:none!important}
 }
@@ -805,55 +806,7 @@ html[data-mode="light"] #stox-splash::after{background:linear-gradient(180deg,tr
   <div class="sp-center">
     <div class="sp-mark-wrap">
       <span class="sp-halo"></span>
-      <svg class="sp-mark" viewBox="0 0 512 512" aria-hidden="true">
-        <defs>
-          <linearGradient id="sp-mark-bg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#241806"/>
-            <stop offset="1" stop-color="#0B0903"/>
-          </linearGradient>
-          <linearGradient id="sp-honey" gradientUnits="userSpaceOnUse" x1="256" y1="105" x2="256" y2="448">
-            <stop offset="0" stop-color="#FFE066"/>
-            <stop offset=".45" stop-color="#FFC21C"/>
-            <stop offset="1" stop-color="#FF9E00"/>
-          </linearGradient>
-          <linearGradient id="sp-wing" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.92"/>
-            <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.55"/>
-          </linearGradient>
-          <radialGradient id="sp-glow" cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0" stop-color="#FFB020" stop-opacity="0.22"/>
-            <stop offset="1" stop-color="#FFB020" stop-opacity="0"/>
-          </radialGradient>
-          <clipPath id="sp-clip"><ellipse cx="256" cy="315" rx="108" ry="128"/></clipPath>
-        </defs>
-        <rect class="sp-mark-bg" width="512" height="512" rx="114"/>
-        <rect class="sp-mark-frame" x="22" y="22" width="468" height="468" rx="96"/>
-        <circle cx="256" cy="278" r="205" fill="url(#sp-glow)"/>
-        <path d="M398 74 L436 96 L436 140 L398 162 L360 140 L360 96 Z" fill="none" stroke="#FFB020" stroke-opacity="0.16" stroke-width="6" stroke-linejoin="round"/>
-        <path d="M108 368 L134 383 L134 413 L108 428 L82 413 L82 383 Z" fill="none" stroke="#FFB020" stroke-opacity="0.12" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M64 428 L140 392 L196 410 L240 368" fill="none" stroke="#FFB020" stroke-opacity="0.6" stroke-width="12" stroke-linecap="round" stroke-dasharray="0.1 22"/>
-        <g class="sp-bee sp-bee-wings">
-          <ellipse cx="172" cy="186" rx="102" ry="50" transform="rotate(-38 172 186)" fill="url(#sp-wing)"/>
-          <ellipse cx="340" cy="186" rx="102" ry="50" transform="rotate(38 340 186)" fill="url(#sp-wing)"/>
-        </g>
-        <g class="sp-bee sp-bee-body">
-          <path d="M230 132 Q196 76 156 58" fill="none" stroke="#FFB020" stroke-width="12" stroke-linecap="round"/>
-          <path d="M282 132 Q316 76 356 58" fill="none" stroke="#FFB020" stroke-width="12" stroke-linecap="round"/>
-          <circle cx="156" cy="58" r="11" fill="#FFB020"/>
-          <circle cx="356" cy="58" r="11" fill="#FFB020"/>
-          <ellipse cx="256" cy="315" rx="108" ry="128" fill="url(#sp-honey)"/>
-          <g clip-path="url(#sp-clip)">
-            <path d="M140 288 Q256 320 372 288 L372 322 Q256 354 140 322 Z" fill="#1D1203"/>
-            <path d="M140 352 Q256 384 372 352 L372 384 Q256 416 140 384 Z" fill="#1D1203"/>
-          </g>
-          <path d="M236 428 L276 428 L256 472 Z" fill="#1D1203"/>
-          <circle cx="256" cy="178" r="60" fill="url(#sp-honey)"/>
-          <ellipse cx="236" cy="148" rx="19" ry="10" transform="rotate(-24 236 148)" fill="#FFFFFF" opacity="0.35"/>
-          <ellipse cx="233" cy="174" rx="9" ry="14" fill="#1D1203"/>
-          <ellipse cx="279" cy="174" rx="9" ry="14" fill="#1D1203"/>
-          <path d="M242 202 Q256 212 270 202" fill="none" stroke="#1D1203" stroke-opacity="0.75" stroke-width="6" stroke-linecap="round"/>
-        </g>
-      </svg>
+      <img class="sp-mark" src="icons/logo1.png" alt="StoX — Analyze · Trade · Grow"/>
     </div>
     <div class="sp-wordmark">Sto<span>X</span></div>
     <div class="sp-tagline">Stock Analysis · Portfolio Tracking</div>

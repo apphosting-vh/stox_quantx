@@ -4,14 +4,20 @@
   "description": "Stock Analysis and Portfolio Tracking for Indian Equities (NSE/BSE)",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0B0903",
-  "theme_color": "#171204",
+  "background_color": "#050A13",
+  "theme_color": "#14233D",
   "orientation": "portrait-primary",
   "icons": [
     {
       "src": "icons/stox-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/logo1.png",
+      "sizes": "1536x540",
+      "type": "image/png",
       "purpose": "any"
     },
     {

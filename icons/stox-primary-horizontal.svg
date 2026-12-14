@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+<title id="title">StoX primary horizontal logo</title>
+<desc id="desc">StoX stock analysis app logo featuring a stylized honeybee in flight.</desc>
+
+<defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFF0A6"/><stop offset=".42" stop-color="#FFC52E"/><stop offset="1" stop-color="#D98200"/>
+  </linearGradient>
+  <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".96"/><stop offset="1" stop-color="#B9C5D6" stop-opacity=".35"/>
+  </linearGradient>
+</defs>
+<!-- flight trail -->
+<path d="M52 420 C190 394 286 335 382 268" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/>
+<!-- wings -->
+<path d="M365 218 C290 108 196 90 154 117 C174 197 269 243 365 242 Z" fill="url(#wing)" stroke="#F4D98A" stroke-width="4"/>
+<path d="M373 236 C280 185 191 191 148 235 C216 294 306 280 380 256 Z" fill="#D5DFEA" fill-opacity=".45" stroke="#D6B86A" stroke-width="3"/>
+<path d="M193 128 C254 156 308 190 354 228" fill="none" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="3"/>
+<!-- body -->
+<path d="M350 251 C383 208 448 199 493 228 C529 252 529 303 495 337 C458 374 394 365 359 329 C334 304 331 275 350 251 Z" fill="url(#gold)"/>
+<path d="M386 221 C407 246 415 291 403 350" fill="none" stroke="#101827" stroke-width="24" stroke-linecap="round"/>
+<path d="M447 217 C470 245 477 289 462 344" fill="none" stroke="#101827" stroke-width="23" stroke-linecap="round"/>
+<!-- head and antennae -->
+<circle cx="526" cy="229" r="34" fill="url(#gold)"/>
+<path d="M516 195 Q491 163 465 169 M538 195 Q560 160 590 169" fill="none" stroke="#F6B51B" stroke-width="7" stroke-linecap="round"/>
+<!-- stinger / motion tip -->
+<path d="M354 322 Q300 378 233 402 Q303 394 381 350 Z" fill="url(#gold)"/>
+
+<text x="650" y="306" fill="#101827" font-family="Inter, Montserrat, Arial, sans-serif" font-size="174" font-weight="750" letter-spacing="-9">Sto<tspan fill="#E9A900">X</tspan></text>
+<text x="663" y="375" fill="#596273" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600" letter-spacing="7">ANALYZE  •  TRADE  •  GROW</text>
+
+</svg>

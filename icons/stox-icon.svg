@@ -1,48 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title">
   <title id="title">StoX</title>
-  <defs>
-    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#241806"/>
-      <stop offset="1" stop-color="#0B0903"/>
-    </linearGradient>
-    <linearGradient id="honey" gradientUnits="userSpaceOnUse" x1="256" y1="105" x2="256" y2="448">
-      <stop offset="0" stop-color="#FFE066"/>
-      <stop offset="0.45" stop-color="#FFC21C"/>
-      <stop offset="1" stop-color="#FF9E00"/>
-    </linearGradient>
-    <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.92"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.55"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#FFB020" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#FFB020" stop-opacity="0"/>
-    </radialGradient>
-    <clipPath id="bodyClip">
-      <ellipse cx="256" cy="315" rx="108" ry="128"/>
-    </clipPath>
-  </defs>
-  <rect width="512" height="512" rx="114" fill="url(#tile)"/>
-  <rect x="22" y="22" width="468" height="468" rx="96" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="2"/>
-  <circle cx="256" cy="278" r="205" fill="url(#glow)"/>
-  <path d="M398 74 L436 96 L436 140 L398 162 L360 140 L360 96 Z" fill="none" stroke="#FFB020" stroke-opacity="0.16" stroke-width="6" stroke-linejoin="round"/>
-  <path d="M108 368 L134 383 L134 413 L108 428 L82 413 L82 383 Z" fill="none" stroke="#FFB020" stroke-opacity="0.12" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M64 428 L140 392 L196 410 L240 368" fill="none" stroke="#FFB020" stroke-opacity="0.6" stroke-width="12" stroke-linecap="round" stroke-dasharray="0.1 22"/>
-  <ellipse cx="172" cy="186" rx="102" ry="50" transform="rotate(-38 172 186)" fill="url(#wing)"/>
-  <ellipse cx="340" cy="186" rx="102" ry="50" transform="rotate(38 340 186)" fill="url(#wing)"/>
-  <path d="M230 132 Q196 76 156 58" fill="none" stroke="#FFB020" stroke-width="12" stroke-linecap="round"/>
-  <path d="M282 132 Q316 76 356 58" fill="none" stroke="#FFB020" stroke-width="12" stroke-linecap="round"/>
-  <circle cx="156" cy="58" r="11" fill="#FFB020"/>
-  <circle cx="356" cy="58" r="11" fill="#FFB020"/>
-  <ellipse cx="256" cy="315" rx="108" ry="128" fill="url(#honey)"/>
-  <g clip-path="url(#bodyClip)">
-    <path d="M140 288 Q256 320 372 288 L372 322 Q256 354 140 322 Z" fill="#1D1203"/>
-    <path d="M140 352 Q256 384 372 352 L372 384 Q256 416 140 384 Z" fill="#1D1203"/>
-  </g>
-  <path d="M236 428 L276 428 L256 472 Z" fill="#1D1203"/>
-  <circle cx="256" cy="178" r="60" fill="url(#honey)"/>
-  <ellipse cx="236" cy="148" rx="19" ry="10" transform="rotate(-24 236 148)" fill="#FFFFFF" opacity="0.35"/>
-  <ellipse cx="233" cy="174" rx="9" ry="14" fill="#1D1203"/>
-  <ellipse cx="279" cy="174" rx="9" ry="14" fill="#1D1203"/>
-  <path d="M242 202 Q256 212 270 202" fill="none" stroke="#1D1203" stroke-opacity="0.75" stroke-width="6" stroke-linecap="round"/>
+  <rect width="512" height="512" fill="#010A16"/>
+  <image href="honeybee.png" x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid slice"/>
 </svg>
