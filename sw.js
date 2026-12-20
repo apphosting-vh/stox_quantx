@@ -2,7 +2,7 @@
  * CACHE_NAME and urlsToCache in the generated dist/sw.js with the current
  * hashed bundles (including qx.js/qx.css). See MIGRATION.md.
  * Do not hand-edit dist/sw.js. */
-const CACHE_NAME = 'stox-9.1.0-7ba12eca0e5b';
+const CACHE_NAME = 'stox-9.1.0-b33f78561d4d';
 const urlsToCache = [
   './',
   './index.html',
