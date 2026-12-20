@@ -41,6 +41,7 @@ const FORWARD_HEADERS = [
   "content-type",
   "authorization",
   "x-api-key",
+  "x-opencode-session",
   "anthropic-version",
   "anthropic-dangerous-direct-browser-access",
   "accept",
@@ -50,7 +51,7 @@ function corsHeaders(request, env) {
   const origin = request.headers.get("Origin") || "";
   const configured = env && env.STOX_APP_ORIGIN ? String(env.STOX_APP_ORIGIN) : "";
   const headers = {
-    "Access-Control-Allow-Headers": "content-type, authorization, x-api-key, anthropic-version, anthropic-dangerous-direct-browser-access",
+    "Access-Control-Allow-Headers": "content-type, authorization, x-api-key, x-opencode-session, anthropic-version, anthropic-dangerous-direct-browser-access",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
