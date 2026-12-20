@@ -1,89 +1,132 @@
 /*
-   Cloudflare Worker — private CORS reverse-proxy for this app.
+   StoX Cloudflare Worker — CORS proxy (deploy this to YOUR worker).
 
-   SETUP (~5 min):
-   1. Create free account: https://dash.cloudflare.com/sign-up
-   2. Dashboard → Workers & Pages → Create → Create Worker → name it (e.g. "stock-proxy") → Deploy
-   3. Click "Edit code", delete everything, paste this entire file, click Deploy.
-   4. Your endpoint is: https://stock-proxy.<your-subdomain>.workers.dev/?url=<encoded-url>
-   5. Test in browser:
-      https://stock-proxy.<your-subdomain>.workers.dev/?url=https%3A%2F%2Fquery1.finance.yahoo.com%2Fv8%2Ffinance%2Fchart%2FRELIANCE.NS%3Finterval%3D1d%26range%3D1d
-      → should print JSON chart data.
-   Free tier: 100,000 requests/day, no credit card.
+   Why: some AI gateways (e.g. opencode.ai inference) do not return CORS
+   headers, so a browser fetch to them fails with "Failed to fetch".
+   StoX AI Analyst retries through this worker (your own infrastructure —
+   your key is never sent to public proxies).
 
-   SECURITY: only the 4 data hosts below are proxied — the Worker cannot be
-   abused as an open proxy by strangers.
+   SETUP (~3 min):
+   1. dash.cloudflare.com → Workers & Pages → your existing StoX worker
+      (young-unit-*.workers.dev) → Edit code → paste this file → Deploy.
+   2. Optionally set env STOX_APP_ORIGIN to your StoX origin to restrict
+      which browser origins may use the proxy.
+
+   Behaviour:
+   - GET  ?url=<encoded>  → forwards GET to allow-listed market-data hosts
+     (existing StoX Yahoo/NSE behaviour, unchanged in spirit).
+   - POST ?url=<encoded>  → forwards POST (body + allow-listed auth/content
+     headers) ONLY to allow-listed AI hosts. This is the AI Analyst path.
+   Hosts are allow-listed on purpose: this worker will not proxy arbitrary
+   targets. Remove a host here if you do not want it proxied.
 */
 
-const ALLOWED_HOSTS = [
+const GET_HOSTS = new Set([
   "query1.finance.yahoo.com",
   "query2.finance.yahoo.com",
   "www.nseindia.com",
+  "www.nseindia.in",
+  "nsearchives.nseindia.com",
   "stooq.com",
+]);
+
+const POST_HOSTS = new Set([
+  "opencode.ai",
+  "api.openai.com",
+  "api.anthropic.com",
+  "generativelanguage.googleapis.com",
+]);
+
+const FORWARD_HEADERS = [
+  "content-type",
+  "authorization",
+  "x-api-key",
+  "anthropic-version",
+  "anthropic-dangerous-direct-browser-access",
+  "accept",
 ];
 
-const CORS_HEADERS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, OPTIONS",
-  "Access-Control-Allow-Headers": "*",
-  "Access-Control-Max-Age": "86400",
-};
+function corsHeaders(request, env) {
+  const origin = request.headers.get("Origin") || "";
+  const configured = env && env.STOX_APP_ORIGIN ? String(env.STOX_APP_ORIGIN) : "";
+  const headers = {
+    "Access-Control-Allow-Headers": "content-type, authorization, x-api-key, anthropic-version, anthropic-dangerous-direct-browser-access",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Max-Age": "86400",
+    Vary: "Origin",
+  };
+  if (origin && (!configured || origin === configured)) {
+    headers["Access-Control-Allow-Origin"] = origin;
+  }
+  return headers;
+}
 
-export default {
-  async fetch(request) {
-    if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: CORS_HEADERS });
-    }
-
-    const params = new URL(request.url).searchParams;
-    const raw = params.get("url");
-    let target;
-    if (raw) {
-      try { target = new URL(raw); } catch (e) { return jsonError("Invalid url parameter", 400); }
-    } else {
-      // App-style chart/proxy requests send symbol/range/interval instead of a
-      // full ?url=. Accept both shapes so one deployment works for every call.
-      const symbol = params.get("symbol");
-      if (!symbol) return jsonError("Missing ?url= or ?symbol= parameter", 400);
-      const range = params.get("range") || "2y";
-      const interval = params.get("interval") || "1d";
-      target = new URL(
-        "https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(symbol)
-        + "?range=" + encodeURIComponent(range) + "&interval=" + encodeURIComponent(interval)
-      );
-    }
-    if (!ALLOWED_HOSTS.includes(target.hostname)) {
-      return jsonError("Host not allowed: " + target.hostname, 403);
-    }
-
-    let upstream;
-    try {
-      upstream = await fetch(target.toString(), {
-        method: "GET",
-        redirect: "follow",
-        headers: {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-          "Accept": "application/json,text/csv,*/*",
-          "Accept-Language": "en-US,en;q=0.9",
-          "Referer": target.origin + "/",
-        },
-      });
-    } catch (e) {
-      return jsonError("Upstream fetch failed: " + e.message, 502);
-    }
-
-    const body = await upstream.arrayBuffer();
-    const headers = new Headers(CORS_HEADERS);
-    const ct = upstream.headers.get("content-type");
-    if (ct) headers.set("Content-Type", ct);
-    headers.set("Cache-Control", "no-store");
-    return new Response(body, { status: upstream.status, headers });
-  },
-};
-
-function jsonError(msg, status) {
+function errorJson(msg, status, cors) {
   return new Response(JSON.stringify({ error: msg }), {
     status,
-    headers: Object.assign({ "Content-Type": "application/json" }, CORS_HEADERS),
+    headers: Object.assign({ "Content-Type": "application/json; charset=utf-8" }, cors),
   });
 }
+
+async function handleGet(target, cors) {
+  if (!GET_HOSTS.has(target.hostname)) return errorJson("Host not allowed: " + target.hostname, 403, cors);
+  try {
+    const upstream = await fetch(target.toString(), {
+      method: "GET",
+      redirect: "follow",
+      headers: {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        Accept: "application/json,text/csv,*/*",
+        "Accept-Language": "en-US,en;q=0.9",
+      },
+    });
+    const headers = Object.assign({}, cors);
+    const ct = upstream.headers.get("content-type");
+    if (ct) headers["Content-Type"] = ct;
+    headers["Cache-Control"] = "no-store";
+    return new Response(await upstream.arrayBuffer(), { status: upstream.status, headers });
+  } catch (e) {
+    return errorJson("Upstream fetch failed: " + e.message, 502, cors);
+  }
+}
+
+async function handlePost(request, target, cors) {
+  if (!POST_HOSTS.has(target.hostname)) return errorJson("POST host not allowed: " + target.hostname, 403, cors);
+  const headers = {};
+  for (const name of FORWARD_HEADERS) {
+    const v = request.headers.get(name);
+    if (v) headers[name] = v;
+  }
+  try {
+    const upstream = await fetch(target.toString(), {
+      method: "POST",
+      redirect: "follow",
+      headers,
+      body: await request.text(),
+    });
+    const out = Object.assign({}, cors);
+    const ct = upstream.headers.get("content-type");
+    if (ct) out["Content-Type"] = ct;
+    out["Cache-Control"] = "no-store";
+    return new Response(await upstream.arrayBuffer(), { status: upstream.status, headers: out });
+  } catch (e) {
+    return errorJson("Upstream fetch failed: " + e.message, 502, cors);
+  }
+}
+
+export default {
+  async fetch(request, env) {
+    const cors = corsHeaders(request, env);
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+
+    const url = new URL(request.url);
+    const raw = url.searchParams.get("url");
+    if (!raw) return errorJson("Missing ?url= parameter", 400, cors);
+    let target;
+    try { target = new URL(raw); } catch { return errorJson("Invalid url parameter", 400, cors); }
+
+    if (request.method === "GET") return handleGet(target, cors);
+    if (request.method === "POST") return handlePost(request, target, cors);
+    return errorJson("Method not allowed", 405, cors);
+  },
+};
