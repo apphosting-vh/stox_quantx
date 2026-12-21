@@ -18,7 +18,8 @@
      AMFI/mfapi, World Bank/FX/crypto/gold, Moneycontrol/InvestorGain,
      news/search feeds, static mirrors). NSE requests get a browser-like
      header set and a per-isolate cookie jar warmed from nseindia.in, which
-     the NSE live API requires.
+     the NSE live API requires. The DeepSeek balance endpoint is the only GET
+     host that receives the caller's Authorization header (AUTH_GET_HOSTS).
    - POST ?url=<encoded>  → forwards POST (body + allow-listed auth/content
      headers) ONLY to the AI provider hosts below.
    Hosts are allow-listed on purpose: this worker will not proxy arbitrary
@@ -49,7 +50,13 @@ const GET_HOSTS = new Set([
   "raw.githubusercontent.com", "iprajax.github.io",
   /* Legacy */
   "stooq.com",
+  /* DeepSeek account balance (GET /user/balance, Bearer key) */
+  "api.deepseek.com",
 ]);
+
+/* GET hosts that may receive the caller's Authorization header. Kept to an
+   explicit list so a provider key is never forwarded to a data host. */
+const AUTH_GET_HOSTS = new Set(["api.deepseek.com"]);
 
 const POST_HOSTS = new Set([
   "opencode.ai",
@@ -130,7 +137,7 @@ function errorJson(msg, status, cors) {
   });
 }
 
-async function handleGet(target, cors) {
+async function handleGet(request, target, cors) {
   if (!GET_HOSTS.has(target.hostname)) return errorJson("Host not allowed: " + target.hostname, 403, cors);
   const nse = isNseHost(target.hostname);
   if (nse && target.hostname === "www.nseindia.in") await warmNseJar();
@@ -140,6 +147,10 @@ async function handleGet(target, cors) {
       Accept: nse && /\/api\//.test(target.pathname) ? "application/json, text/plain, */*" : "application/json,text/csv,*/*",
       "Accept-Language": "en-US,en;q=0.9",
     };
+    if (AUTH_GET_HOSTS.has(target.hostname)) {
+      const auth = request.headers.get("authorization");
+      if (auth) headers.Authorization = auth;
+    }
     if (nse) {
       headers.Referer = "https://www.nseindia.in/";
       headers.Origin = "https://www.nseindia.in";
@@ -193,7 +204,7 @@ export default {
     try { target = new URL(raw); } catch { return errorJson("Invalid url parameter", 400, cors); }
     if (target.protocol !== "https:") return errorJson("Only https targets are allowed", 403, cors);
 
-    if (request.method === "GET") return handleGet(target, cors);
+    if (request.method === "GET") return handleGet(request, target, cors);
     if (request.method === "POST") return handlePost(request, target, cors);
     return errorJson("Method not allowed", 405, cors);
   },
