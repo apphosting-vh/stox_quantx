@@ -394,3 +394,32 @@ html body .qx-root .ohlcv-legend b{color:var(--text);font-weight:600}
 @media (max-width:640px){
   :root{--ui-hero-pad:16px 16px;--ui-control-pad:8px 11px}
 }
+
+/* ── macOS-inspired themes: component polish ─────────────────────────────
+   Scoped to the two macOS themes so every other theme is untouched.
+   Translucent vibrancy sidebar, pill-rounded controls, SF-style weights. */
+html[data-theme^="macos-"] body{
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:-.006em;
+}
+html[data-theme="macos-light"]{color-scheme:light}
+html[data-theme="macos-dark"]{color-scheme:dark}
+html[data-theme^="macos-"] .stx-sidebar{
+  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+}
+html[data-theme^="macos-"] .stx-nav-item{border-radius:7px;margin:1px 6px}
+html[data-theme^="macos-"] .stx-nav-item:hover{background:var(--mr-hover)!important;color:var(--text2)}
+html[data-theme^="macos-"] .stx-nav-item.active{background:var(--sidebar-active-bg)!important;color:var(--accent)!important;font-weight:600}
+html[data-theme^="macos-"] .stx-subtab.active{box-shadow:none!important;border-bottom-color:var(--accent)!important}
+html[data-theme^="macos-"] .stx-btn{border-radius:7px!important;font-weight:600!important;letter-spacing:-.01em}
+html[data-theme^="macos-"] .stx-btn-primary{
+  background:var(--accent)!important;border-color:transparent!important;color:#fff!important;
+  box-shadow:0 1px 2px rgba(0,0,0,.14),inset 0 .5px 0 rgba(255,255,255,.24);
+}
+html[data-theme^="macos-"] .stx-btn-primary:hover:not([disabled]){filter:brightness(1.06)}
+html[data-theme^="macos-"] .stx-card{border-radius:12px}
+html[data-theme^="macos-"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme^="macos-"] textarea,
+html[data-theme^="macos-"] select{border-radius:7px!important}
+html[data-theme^="macos-"] ::-webkit-scrollbar{width:10px;height:10px}
+html[data-theme^="macos-"] ::-webkit-scrollbar-thumb{border-radius:999px}
+

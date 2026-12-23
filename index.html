@@ -17,7 +17,7 @@
     "cyber-mint":1,"midnight-electric":1,"solar-obsidian":1,
     "nebula-violet":1,"venom-lime":1,"neon-orchid":1,"aurora-ocean":1,
     "molten-amber":1,"magenta-surge":1,"crimson-rush":1,"lagoon-teal":1,
-    "honeybee-gold":1};
+    "honeybee-gold":1,"macos-light":0,"macos-dark":1};
   try{
     var t=localStorage.getItem("stox_theme_id");
     if(t&&THEMES.hasOwnProperty(t)){
@@ -41,6 +41,8 @@
       {inter:"'Inter',sans-serif","plus-jakarta-sans":"'Plus Jakarta Sans',sans-serif",
        manrope:"'Manrope',sans-serif",outfit:"'Outfit',sans-serif",
        "space-grotesk":"'Space Grotesk',sans-serif"}[f]||"'DM Sans',sans-serif");
+    else if(/^macos-/.test(localStorage.getItem("stox_theme_id")||""))
+      document.documentElement.style.setProperty("--font-body","-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif");
   }catch(e){}
 })();
 </script>
@@ -344,6 +346,69 @@ html[data-theme="crimson-rush"]{ --bg:#070506;--bg2:#0D0A0B;--bg3:#131114;--bg4:
 html[data-theme="lagoon-teal"]{ --bg:#040808;--bg2:#070D0E;--bg3:#0B1214;--bg4:#101A1C;--bg5:#162327; --border:rgba(0,229,199,.10);--border2:rgba(0,229,199,.16);--border3:rgba(0,229,199,.24); --text:#EBFFFB;--text2:#C8F0E9;--text3:#A5DAD2; --text4:#DDF8F1;--text5:#84ACA6;--text6:#678985; --accent:#00E5C7;--accent2:#00B8FF; --accentbg:rgba(0,229,199,.10);--accentbg2:rgba(0,229,199,.06); --accentbg3:rgba(0,229,199,.08);--accentbg4:rgba(0,229,199,.04); --accentbg5:rgba(0,229,199,.16); --profit:#8AFF5C;--profitbg:rgba(138,255,92,.12);--profitborder:rgba(138,255,92,.28); --loss:#FF5470;--lossbg:rgba(255,84,112,.13);--lossborder:rgba(255,107,133,.30); --warn:#FFC24B;--warnbg:rgba(255,194,75,.10);--warnborder:rgba(255,194,75,.28); --info:#A78BFA;--infobg:rgba(167,139,250,.10);--infoborder:rgba(167,139,250,.28); --card:#0B1214;--card2:#070D0E; --inp-bg:#101A1C;--inp-opt:#101A1C; --sidebar-bg:rgba(4,8,8,.94);--sidebar:rgba(4,8,8,.94); --sidebar-text:#8FA8A4;--sidebar-text2:#A9C2BE;--sidebar-text3:#7E9995;--sidebar-text4:#637A76;--sidebar-text5:#4E605C;--sidebar-text6:#3B4A48; --sidebar-active-bg:rgba(255,255,255,.06); --scrollbar:rgba(0,229,199,.16);--scrollbar2:rgba(0,229,199,.26);--scrolltrack:transparent; --mr-hover:rgba(0,229,199,.05);--modal-bg:#0B1214;--overlay:rgba(0,0,0,.74); --shadow-glow:0 0 24px rgba(0,229,199,.20); --chart-fill-bull:linear-gradient(180deg, rgba(0,229,199,.30), rgba(0,229,199,.02)); --chart-fill-bear:linear-gradient(180deg, rgba(255,84,112,.02), rgba(255,84,112,.30)); --chart-grid:rgba(255,255,255,.04); --cta-bg:linear-gradient(135deg,#00E5C7,#00B8FF); --cta-fg:#02241E; }
 
 html[data-theme="honeybee-gold"]{ --bg:#050A13;--bg2:#081120;--bg3:#0B1626;--bg4:#101E33;--bg5:#16283F; --border:rgba(255,197,46,.10);--border2:rgba(255,197,46,.16);--border3:rgba(255,197,46,.24); --text:#FFF6E0;--text2:#EBD9B4;--text3:#D3BE93; --text4:#F6ECD2;--text5:#BCA77E;--text6:#A68F68; --accent:#FFC52E;--accent2:#D98200; --accentbg:rgba(255,197,46,.10);--accentbg2:rgba(255,197,46,.06); --accentbg3:rgba(255,197,46,.08);--accentbg4:rgba(255,197,46,.04); --accentbg5:rgba(255,197,46,.16); --profit:#FFC52E;--profitbg:rgba(255,197,46,.12);--profitborder:rgba(255,197,46,.28); --loss:#FF4D6D;--lossbg:rgba(255,77,109,.13);--lossborder:rgba(255,107,133,.30); --warn:#FF8A3D;--warnbg:rgba(255,138,61,.10);--warnborder:rgba(255,138,61,.28); --info:#56C8FF;--infobg:rgba(86,200,255,.10);--infoborder:rgba(86,200,255,.28); --card:#0B1626;--card2:#081120; --inp-bg:#101E33;--inp-opt:#101E33; --sidebar-bg:rgba(5,10,19,.92);--sidebar:rgba(5,10,19,.92); --sidebar-text:#B3A487;--sidebar-text2:#C9B995;--sidebar-text3:#9C8B6B;--sidebar-text4:#7D6E55;--sidebar-text5:#625741;--sidebar-text6:#4A4033; --sidebar-active-bg:rgba(255,255,255,.06); --scrollbar:rgba(255,197,46,.16);--scrollbar2:rgba(255,197,46,.26);--scrolltrack:transparent; --mr-hover:rgba(255,197,46,.05);--modal-bg:#0B1626;--overlay:rgba(0,0,0,.72); --shadow-glow:0 0 24px rgba(255,197,46,.20); --chart-fill-bull:linear-gradient(180deg, rgba(255,197,46,.30), rgba(255,197,46,.02)); --chart-fill-bear:linear-gradient(180deg, rgba(255,77,109,.02), rgba(255,77,109,.30)); --chart-grid:rgba(255,197,46,.06); --cta-bg:linear-gradient(135deg,#FFC52E,#D98200); --cta-fg:#1A1203; }
+
+/* ── macOS-inspired theme set (light + dark) ───────────────────────────
+   Apple system palette: grouped window surfaces, vibrancy-ready sidebar,
+   SF system font for headings, 7-12px rounded controls. */
+html[data-theme="macos-light"]{
+  --bg:#F2F2F7;--bg2:#FFFFFF;--bg3:#FFFFFF;--bg4:#F5F5F7;--bg5:#E8E8ED;
+  --border:rgba(0,0,0,.10);--border2:rgba(0,0,0,.14);--border3:rgba(0,0,0,.20);
+  --text:#1D1D1F;--text2:#3A3A3C;--text3:#48484A;--text4:#2C2C2E;--text5:#6E6E73;--text6:#8E8E93;
+  --accent:#007AFF;--accent2:#0066D6;
+  --accentbg:rgba(0,122,255,.10);--accentbg2:rgba(0,122,255,.06);--accentbg3:rgba(0,122,255,.08);
+  --accentbg4:rgba(0,122,255,.04);--accentbg5:rgba(0,122,255,.16);
+  --profit:#34C759;--profitbg:rgba(52,199,89,.12);--profitborder:rgba(52,199,89,.30);
+  --loss:#FF3B30;--lossbg:rgba(255,59,48,.10);--lossborder:rgba(255,59,48,.28);
+  --warn:#FF9500;--warnbg:rgba(255,149,0,.10);--warnborder:rgba(255,149,0,.28);
+  --info:#007AFF;--infobg:rgba(0,122,255,.08);--infoborder:rgba(0,122,255,.24);
+  --sidebar-bg:rgba(246,246,248,.86);--sidebar:rgba(246,246,248,.86);
+  --card:#FFFFFF;--card2:#F7F7F9;
+  --inp-bg:#FFFFFF;--inp-opt:#FFFFFF;
+  --scrollbar:rgba(0,0,0,.20);--scrollbar2:rgba(0,0,0,.30);--scrolltrack:transparent;
+  --mr-hover:rgba(0,0,0,.04);--modal-bg:#FFFFFF;--overlay:rgba(0,0,0,.28);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.06),0 0 0 .5px rgba(0,0,0,.05);
+  --shadow-md:0 2px 8px rgba(0,0,0,.08),0 0 0 .5px rgba(0,0,0,.05);
+  --shadow-lg:0 12px 32px rgba(0,0,0,.14),0 2px 8px rgba(0,0,0,.06);
+  --shadow-glow:0 0 20px rgba(0,122,255,.10);
+  --chart-fill-bull:linear-gradient(180deg, rgba(52,199,89,.26), rgba(52,199,89,.02));
+  --chart-fill-bear:linear-gradient(180deg, rgba(255,59,48,.02), rgba(255,59,48,.26));
+  --hairline:rgba(0,0,0,.10);--chart-grid:rgba(0,0,0,.04);
+  --cta-bg:linear-gradient(180deg,#0A84FF,#0071E3);--cta-fg:#FFFFFF;
+  --sidebar-text:#3A3A3C;--sidebar-text2:#1D1D1F;--sidebar-text3:#48484A;--sidebar-text4:#6E6E73;--sidebar-text5:#8E8E93;--sidebar-text6:#AEAEB2;
+  --sidebar-active-bg:rgba(0,122,255,.12);
+}
+html[data-theme="macos-dark"]{
+  --bg:#1C1C1E;--bg2:#232325;--bg3:#2C2C2E;--bg4:#3A3A3C;--bg5:#48484A;
+  --border:rgba(255,255,255,.10);--border2:rgba(255,255,255,.15);--border3:rgba(255,255,255,.22);
+  --text:#F2F2F7;--text2:#E5E5EA;--text3:#D1D1D6;--text4:#F5F5F7;--text5:#AEAEB2;--text6:#8E8E93;
+  --accent:#0A84FF;--accent2:#409CFF;
+  --accentbg:rgba(10,132,255,.12);--accentbg2:rgba(10,132,255,.07);--accentbg3:rgba(10,132,255,.10);
+  --accentbg4:rgba(10,132,255,.05);--accentbg5:rgba(10,132,255,.20);
+  --profit:#30D158;--profitbg:rgba(48,209,88,.14);--profitborder:rgba(48,209,88,.30);
+  --loss:#FF453A;--lossbg:rgba(255,69,58,.14);--lossborder:rgba(255,69,58,.30);
+  --warn:#FF9F0A;--warnbg:rgba(255,159,10,.12);--warnborder:rgba(255,159,10,.28);
+  --info:#64D2FF;--infobg:rgba(100,210,255,.10);--infoborder:rgba(100,210,255,.26);
+  --sidebar-bg:rgba(28,28,30,.82);--sidebar:rgba(28,28,30,.82);
+  --card:#2C2C2E;--card2:#232325;
+  --inp-bg:#1F1F21;--inp-opt:#2C2C2E;
+  --scrollbar:rgba(255,255,255,.18);--scrollbar2:rgba(255,255,255,.28);--scrolltrack:transparent;
+  --mr-hover:rgba(255,255,255,.06);--modal-bg:#2C2C2E;--overlay:rgba(0,0,0,.52);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35),0 0 0 .5px rgba(255,255,255,.06);
+  --shadow-md:0 4px 14px rgba(0,0,0,.40),0 0 0 .5px rgba(255,255,255,.07);
+  --shadow-lg:0 16px 44px rgba(0,0,0,.55),0 4px 12px rgba(0,0,0,.35);
+  --shadow-glow:0 0 22px rgba(10,132,255,.20);
+  --chart-fill-bull:linear-gradient(180deg, rgba(48,209,88,.28), rgba(48,209,88,.02));
+  --chart-fill-bear:linear-gradient(180deg, rgba(255,69,58,.02), rgba(255,69,58,.28));
+  --hairline:rgba(255,255,255,.10);--chart-grid:rgba(255,255,255,.04);
+  --cta-bg:linear-gradient(180deg,#0A84FF,#0071E3);--cta-fg:#FFFFFF;
+  --sidebar-text:#C7C7CC;--sidebar-text2:#F2F2F7;--sidebar-text3:#AEAEB2;--sidebar-text4:#8E8E93;--sidebar-text5:#727277;--sidebar-text6:#5A5A5E;
+  --sidebar-active-bg:rgba(10,132,255,.20);
+}
+/* Shared macOS typography: SF system stack for headings (body follows the
+   font picker, with SF applied when no font was explicitly chosen). */
+html[data-theme^="macos-"]{
+  --font-heading:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;
+}
 
 #stox-splash {
   --sp-text:#f7f8fa;
