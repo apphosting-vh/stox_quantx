@@ -42,7 +42,7 @@
        manrope:"'Manrope',sans-serif",outfit:"'Outfit',sans-serif",
        "space-grotesk":"'Space Grotesk',sans-serif"}[f]||"'DM Sans',sans-serif");
     else if(/^macos-/.test(localStorage.getItem("stox_theme_id")||""))
-      document.documentElement.style.setProperty("--font-body","-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI Variable Text','Segoe UI',system-ui,'Helvetica Neue',sans-serif");
+      document.documentElement.style.setProperty("--font-body","-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue',system-ui,sans-serif");
   }catch(e){}
 })();
 </script>
@@ -351,7 +351,7 @@ html[data-theme="honeybee-gold"]{ --bg:#050A13;--bg2:#081120;--bg3:#0B1626;--bg4
    Apple system palette: grouped window surfaces, vibrancy-ready sidebar,
    SF system font for headings, 7-12px rounded controls. */
 html[data-theme="macos-light"]{
-  --bg:#F2F2F7;--bg2:#FFFFFF;--bg3:#FFFFFF;--bg4:#F5F5F7;--bg5:#E8E8ED;
+  --bg:#FFFFFF;--bg2:#F5F5F5;--bg3:#FFFFFF;--bg4:#F0F0F0;--bg5:#E8E8E8;
   --border:rgba(0,0,0,.10);--border2:rgba(0,0,0,.14);--border3:rgba(0,0,0,.20);
   --text:#1D1D1F;--text2:#3A3A3C;--text3:#48484A;--text4:#2C2C2E;--text5:#5F5F64;--text6:#737378;
   --accent:#007AFF;--accent2:#0066D6;
@@ -361,7 +361,7 @@ html[data-theme="macos-light"]{
   --loss:#FF3B30;--lossbg:rgba(255,59,48,.10);--lossborder:rgba(255,59,48,.28);
   --warn:#FF9500;--warnbg:rgba(255,149,0,.10);--warnborder:rgba(255,149,0,.28);
   --info:#007AFF;--infobg:rgba(0,122,255,.08);--infoborder:rgba(0,122,255,.24);
-  --sidebar-bg:rgba(246,246,248,.86);--sidebar:rgba(246,246,248,.86);
+  --sidebar-bg:rgba(240,240,240,.80);--sidebar:rgba(240,240,240,.80);
   --card:#FFFFFF;--card2:#F7F7F9;
   --inp-bg:#FFFFFF;--inp-opt:#FFFFFF;
   --scrollbar:rgba(0,0,0,.20);--scrollbar2:rgba(0,0,0,.30);--scrolltrack:transparent;
@@ -378,7 +378,7 @@ html[data-theme="macos-light"]{
   --sidebar-active-bg:rgba(0,122,255,.12);
 }
 html[data-theme="macos-dark"]{
-  --bg:#1C1C1E;--bg2:#232325;--bg3:#2C2C2E;--bg4:#3A3A3C;--bg5:#48484A;
+  --bg:#1E1E1E;--bg2:#252525;--bg3:#2D2D2D;--bg4:#333333;--bg5:#3A3A3A;
   --border:rgba(255,255,255,.10);--border2:rgba(255,255,255,.15);--border3:rgba(255,255,255,.22);
   --text:#F2F2F7;--text2:#E5E5EA;--text3:#D1D1D6;--text4:#F5F5F7;--text5:#C7C7CC;--text6:#A1A1A6;
   --accent:#0A84FF;--accent2:#409CFF;
@@ -388,7 +388,7 @@ html[data-theme="macos-dark"]{
   --loss:#FF453A;--lossbg:rgba(255,69,58,.14);--lossborder:rgba(255,69,58,.30);
   --warn:#FF9F0A;--warnbg:rgba(255,159,10,.12);--warnborder:rgba(255,159,10,.28);
   --info:#64D2FF;--infobg:rgba(100,210,255,.10);--infoborder:rgba(100,210,255,.26);
-  --sidebar-bg:rgba(28,28,30,.82);--sidebar:rgba(28,28,30,.82);
+  --sidebar-bg:rgba(45,45,45,.60);--sidebar:rgba(45,45,45,.60);
   --card:#2C2C2E;--card2:#232325;
   --inp-bg:#1F1F21;--inp-opt:#2C2C2E;
   --scrollbar:rgba(255,255,255,.18);--scrollbar2:rgba(255,255,255,.28);--scrolltrack:transparent;
@@ -407,7 +407,7 @@ html[data-theme="macos-dark"]{
 /* Shared macOS typography: SF system stack for headings (body follows the
    font picker, with SF applied when no font was explicitly chosen). */
 html[data-theme^="macos-"]{
-  --font-heading:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,"Helvetica Neue",sans-serif;
+  --font-heading:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",system-ui,sans-serif;
   /* Apple's type scale: a touch larger and airier than the default. */
   --fs-xs:11.5px;--fs-sm:13px;--fs-base:14.5px;--fs-lg:17px;--fs-xl:23px;--fs-2xl:31px;
   --r-xs:5px;--r-sm:7px;--r-md:10px;--r-lg:14px;--r-xl:18px;

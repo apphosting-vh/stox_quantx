@@ -444,6 +444,37 @@ html[data-theme^="macos-"] .stx-card{border-radius:var(--r-md)}
 html[data-theme^="macos-"] .stx-news-meta{font-size:11px}
 html[data-theme^="macos-"] ::-webkit-scrollbar{width:10px;height:10px}
 html[data-theme^="macos-"] ::-webkit-scrollbar-thumb{border-radius:999px}
+/* Window chrome & macOS controls, matching the reference desktop app:
+   traffic lights in the sidebar header, 13px menu-style nav, white/10 hover
+   pills and a translucent menu-bar ticker. */
+html[data-theme^="macos-"] .stx-sidebar > div:first-child::before{
+  content:"";display:block;height:12px;margin-bottom:10px;
+  background:
+    radial-gradient(circle at 6px 6px,#FF5F57 5px,transparent 5.5px),
+    radial-gradient(circle at 22px 6px,#FFBD2E 5px,transparent 5.5px),
+    radial-gradient(circle at 38px 6px,#28C840 5px,transparent 5.5px);
+  background-repeat:no-repeat;
+}
+html[data-theme^="macos-"] .stx-nav-item{
+  padding:5px 8px!important;gap:8px!important;font-size:13px!important;font-weight:400!important;
+  color:var(--sidebar-text3)!important;letter-spacing:-.006em;
+}
+html[data-theme^="macos-"] .stx-nav-item.active{font-weight:600!important}
+html[data-theme^="macos-"] .stx-index-ticker{
+  background:rgba(255,255,255,.15)!important;border-bottom:1px solid rgba(0,0,0,.10)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);
+  font-size:13px!important;min-height:28px;
+}
+html[data-theme="macos-dark"] .stx-index-ticker{background:rgba(0,0,0,.15)!important;border-bottom-color:rgba(255,255,255,.10)!important}
+html[data-theme^="macos-"] .stx-btn-ghost{background:rgba(0,0,0,.03)!important;border:1px solid rgba(0,0,0,.08)!important}
+html[data-theme="macos-dark"] .stx-btn-ghost{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.10)!important}
+html[data-theme^="macos-"] .stx-btn-ghost:hover:not([disabled]){background:rgba(0,0,0,.06)!important}
+html[data-theme="macos-dark"] .stx-btn-ghost:hover:not([disabled]){background:rgba(255,255,255,.10)!important}
+html[data-theme="macos-dark"] .stx-card{box-shadow:0 10px 30px 2px rgba(0,0,0,.30),0 0 0 .5px rgba(0,0,0,.15)}
+html[data-theme^="macos-"] th{color:var(--text6);background:transparent!important;border-bottom:1px solid var(--border)!important}
+html[data-theme^="macos-"] ::-webkit-scrollbar-thumb{background:var(--scrollbar)!important;border:2px solid transparent;background-clip:content-box}
+html[data-theme^="macos-"] ::-webkit-scrollbar-track{background:transparent!important}
+
 @media (max-width:900px){
   html[data-theme^="macos-"] h1{font-size:clamp(19px,5vw,24px)!important}
   html[data-theme^="macos-"] h2{font-size:clamp(15px,4vw,18px)!important}
