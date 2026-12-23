@@ -42,7 +42,7 @@
        manrope:"'Manrope',sans-serif",outfit:"'Outfit',sans-serif",
        "space-grotesk":"'Space Grotesk',sans-serif"}[f]||"'DM Sans',sans-serif");
     else if(/^macos-/.test(localStorage.getItem("stox_theme_id")||""))
-      document.documentElement.style.setProperty("--font-body","-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif");
+      document.documentElement.style.setProperty("--font-body","-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI Variable Text','Segoe UI',system-ui,'Helvetica Neue',sans-serif");
   }catch(e){}
 })();
 </script>
@@ -353,7 +353,7 @@ html[data-theme="honeybee-gold"]{ --bg:#050A13;--bg2:#081120;--bg3:#0B1626;--bg4
 html[data-theme="macos-light"]{
   --bg:#F2F2F7;--bg2:#FFFFFF;--bg3:#FFFFFF;--bg4:#F5F5F7;--bg5:#E8E8ED;
   --border:rgba(0,0,0,.10);--border2:rgba(0,0,0,.14);--border3:rgba(0,0,0,.20);
-  --text:#1D1D1F;--text2:#3A3A3C;--text3:#48484A;--text4:#2C2C2E;--text5:#6E6E73;--text6:#8E8E93;
+  --text:#1D1D1F;--text2:#3A3A3C;--text3:#48484A;--text4:#2C2C2E;--text5:#5F5F64;--text6:#737378;
   --accent:#007AFF;--accent2:#0066D6;
   --accentbg:rgba(0,122,255,.10);--accentbg2:rgba(0,122,255,.06);--accentbg3:rgba(0,122,255,.08);
   --accentbg4:rgba(0,122,255,.04);--accentbg5:rgba(0,122,255,.16);
@@ -380,7 +380,7 @@ html[data-theme="macos-light"]{
 html[data-theme="macos-dark"]{
   --bg:#1C1C1E;--bg2:#232325;--bg3:#2C2C2E;--bg4:#3A3A3C;--bg5:#48484A;
   --border:rgba(255,255,255,.10);--border2:rgba(255,255,255,.15);--border3:rgba(255,255,255,.22);
-  --text:#F2F2F7;--text2:#E5E5EA;--text3:#D1D1D6;--text4:#F5F5F7;--text5:#AEAEB2;--text6:#8E8E93;
+  --text:#F2F2F7;--text2:#E5E5EA;--text3:#D1D1D6;--text4:#F5F5F7;--text5:#C7C7CC;--text6:#A1A1A6;
   --accent:#0A84FF;--accent2:#409CFF;
   --accentbg:rgba(10,132,255,.12);--accentbg2:rgba(10,132,255,.07);--accentbg3:rgba(10,132,255,.10);
   --accentbg4:rgba(10,132,255,.05);--accentbg5:rgba(10,132,255,.20);
@@ -407,7 +407,10 @@ html[data-theme="macos-dark"]{
 /* Shared macOS typography: SF system stack for headings (body follows the
    font picker, with SF applied when no font was explicitly chosen). */
 html[data-theme^="macos-"]{
-  --font-heading:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;
+  --font-heading:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,"Helvetica Neue",sans-serif;
+  /* Apple's type scale: a touch larger and airier than the default. */
+  --fs-xs:11.5px;--fs-sm:13px;--fs-base:14.5px;--fs-lg:17px;--fs-xl:23px;--fs-2xl:31px;
+  --r-xs:5px;--r-sm:7px;--r-md:10px;--r-lg:14px;--r-xl:18px;
 }
 
 #stox-splash {
